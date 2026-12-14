@@ -104,12 +104,14 @@ export function PlayerForm({
           type="number"
           min={MIN_RATING}
           max={MAX_RATING}
-          step={1}
+          step={key === RATING_KEY_ANCLA ? 0.1 : 1}
           value={val ?? ''}
           onChange={(e) => {
             const raw = e.target.value
             if (raw === '') return setRating(key, undefined)
-            const n = Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(raw))))
+            // La general admite un decimal; las facetas, enteros.
+            const f = key === RATING_KEY_ANCLA ? 10 : 1
+            const n = Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(raw) * f) / f))
             setRating(key, n)
           }}
           placeholder="—"

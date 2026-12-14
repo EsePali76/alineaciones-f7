@@ -33,7 +33,7 @@ export function QuickGuestForm({
   const añadir = async () => {
     const nom = nombre.trim()
     if (!nom) return
-    const g = general === '' ? undefined : Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(general))))
+    const g = general === '' ? undefined : Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(general) * 10) / 10))
     const input: PlayerInput = {
       nombre: nom,
       posiciones,
@@ -123,7 +123,7 @@ export function QuickGuestForm({
           type="number"
           min={MIN_RATING}
           max={MAX_RATING}
-          step={1}
+          step={0.1}
           value={general}
           onChange={(e) => setGeneral(e.target.value)}
           placeholder="5"
