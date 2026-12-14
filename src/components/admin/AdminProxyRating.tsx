@@ -11,6 +11,8 @@ import {
   RATING_KEY_LABEL,
   MIN_RATING,
   MAX_RATING,
+  RATING_STEP,
+  clampRating,
 } from '../../domain/constants'
 import type { RatingKey } from '../../domain/constants'
 
@@ -143,13 +145,12 @@ export function AdminProxyRating() {
                   type="number"
                   min={MIN_RATING}
                   max={MAX_RATING}
-                  step={1}
+                  step={RATING_STEP}
                   value={nuevos[key] ?? ''}
                   onChange={(e) => {
                     const raw = e.target.value
                     if (raw === '') return setValor(key, undefined)
-                    const n = Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(raw))))
-                    setValor(key, n)
+                    setValor(key, clampRating(Number(raw)))
                   }}
                   placeholder="—"
                   className="w-16 rounded border border-slate-600 bg-slate-900 px-2 py-1"

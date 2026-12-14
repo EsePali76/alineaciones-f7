@@ -34,6 +34,13 @@ export const FOOT_LABEL: Record<Foot, string> = {
 
 export const MIN_RATING = 0
 export const MAX_RATING = 10
+/** Todas las valoraciones (general y facetas, plantel e invitados) admiten un decimal. */
+export const RATING_STEP = 0.1
+
+/** Recorta a 0-10 y redondea a un decimal. */
+export function clampRating(v: number): number {
+  return Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(v * 10) / 10))
+}
 
 /** Etiqueta cualitativa orientativa para un valor de la escala 0-10. */
 export function ratingLabel(v: number): string {

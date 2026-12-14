@@ -12,6 +12,8 @@ import {
   RATING_KEY_HINT,
   MIN_RATING,
   MAX_RATING,
+  RATING_STEP,
+  clampRating,
   ratingLabel,
 } from '../domain/constants'
 import type { RatingKey } from '../domain/constants'
@@ -124,14 +126,13 @@ export function RatePlayers() {
           type="number"
           min={MIN_RATING}
           max={MAX_RATING}
-          step={1}
+          step={RATING_STEP}
           disabled={bloqueado}
           value={val ?? ''}
           onChange={(e) => {
             const raw = e.target.value
             if (raw === '') return setValor(key, undefined)
-            const n = Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(raw))))
-            setValor(key, n)
+            setValor(key, clampRating(Number(raw)))
           }}
           placeholder="—"
           className="w-20 rounded border border-slate-600 bg-slate-900 px-3 py-1.5 disabled:opacity-50"

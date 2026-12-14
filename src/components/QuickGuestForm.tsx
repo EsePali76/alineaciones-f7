@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { PlayerInput } from '../store/playersStore'
 import type { PositionCode } from '../domain/types'
-import { POSITIONS, MIN_RATING, MAX_RATING, ratingLabel } from '../domain/constants'
+import { POSITIONS, MIN_RATING, MAX_RATING, RATING_STEP, clampRating, ratingLabel } from '../domain/constants'
 
 /**
  * Alta rápida de un invitado PUNTUAL desde Equipos (la hace quien arma la alineación).
@@ -33,7 +33,7 @@ export function QuickGuestForm({
   const añadir = async () => {
     const nom = nombre.trim()
     if (!nom) return
-    const g = general === '' ? undefined : Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(general) * 10) / 10))
+    const g = general === '' ? undefined : clampRating(Number(general))
     const input: PlayerInput = {
       nombre: nom,
       posiciones,
@@ -123,7 +123,7 @@ export function QuickGuestForm({
           type="number"
           min={MIN_RATING}
           max={MAX_RATING}
-          step={0.1}
+          step={RATING_STEP}
           value={general}
           onChange={(e) => setGeneral(e.target.value)}
           placeholder="5"

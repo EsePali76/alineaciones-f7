@@ -12,6 +12,8 @@ import {
   RATING_KEY_HINT,
   MIN_RATING,
   MAX_RATING,
+  RATING_STEP,
+  clampRating,
 } from '../domain/constants'
 import type { RatingKey } from '../domain/constants'
 import { PhotoUpload } from './PhotoUpload'
@@ -104,15 +106,12 @@ export function PlayerForm({
           type="number"
           min={MIN_RATING}
           max={MAX_RATING}
-          step={key === RATING_KEY_ANCLA ? 0.1 : 1}
+          step={RATING_STEP}
           value={val ?? ''}
           onChange={(e) => {
             const raw = e.target.value
             if (raw === '') return setRating(key, undefined)
-            // La general admite un decimal; las facetas, enteros.
-            const f = key === RATING_KEY_ANCLA ? 10 : 1
-            const n = Math.max(MIN_RATING, Math.min(MAX_RATING, Math.round(Number(raw) * f) / f))
-            setRating(key, n)
+            setRating(key, clampRating(Number(raw)))
           }}
           placeholder="—"
           className="w-20 rounded border border-slate-600 bg-slate-900 px-3 py-1.5"

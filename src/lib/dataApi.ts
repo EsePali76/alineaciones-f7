@@ -38,7 +38,7 @@ function normalizePlayer(raw: Player): Player {
   if (general == null) {
     const present = Object.values(facetas).filter((v): v is number => typeof v === 'number')
     general = present.length
-      ? Math.round(present.reduce((a, b) => a + b, 0) / present.length)
+      ? Math.round((present.reduce((a, b) => a + b, 0) / present.length) * 10) / 10
       : undefined
   }
 
