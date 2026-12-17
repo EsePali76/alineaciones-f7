@@ -18,6 +18,13 @@ interface PlayerListProps {
   noun?: string
   /** Id del jugador que se está editando ahora mismo (se resalta su fila). */
   editingId?: string | null
+  /**
+   * Ids convocados ('Me apunto') de la jornada actual. Si se pasa junto a
+   * onConvocar/onDesconvocar, se muestra el botón de convocar/desconvocar (invitados).
+   */
+  convocadoIds?: string[]
+  onConvocar?: (id: string) => void
+  onDesconvocar?: (id: string) => void
 }
 
 /**
@@ -39,7 +46,11 @@ export function PlayerList({
   isAdmin,
   noun = 'jugadores en el plantel',
   editingId = null,
+  convocadoIds,
+  onConvocar,
+  onDesconvocar,
 }: PlayerListProps) {
+  const convocables = !!convocadoIds && !!onConvocar && !!onDesconvocar
   const [sortKey, setSortKey] = useState<SortKey>('nombre')
   const [sortDir, setSortDir] = useState<SortDir>('asc')
 
@@ -185,6 +196,23 @@ export function PlayerList({
                   {isAdmin && (
                     <td className="px-3 py-2">
                       <div className="flex justify-end gap-2">
+                        {convocables &&
+                          (convocadoIds!.includes(p.id) ? (
+                            <button
+                              onClick={() => onDesconvocar!(p.id)}
+                              className="whitespace-nowrap rounded border border-amber-700 px-2 py-1 text-xs text-amber-400 hover:border-amber-500"
+                            >
+                              Desconvocar
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => onConvocar!(p.id)}
+                              disabled={!p.activo}
+                              className="whitespace-nowrap rounded border border-emerald-700 px-2 py-1 text-xs text-emerald-400 hover:border-emerald-500 disabled:opacity-40"
+                            >
+                              Convocar
+                            </button>
+                          ))}
                         <button
                           onClick={() => onEdit(p)}
                           className="rounded border border-slate-600 px-2 py-1 text-xs text-slate-300 hover:border-slate-400"

@@ -9,6 +9,7 @@ import { useConvocatoriaStore } from './store/convocatoriaStore'
 import { useAuthStore } from './store/authStore'
 import { useEffectivePlayers } from './hooks/useEffectivePlayers'
 import { useTurno } from './hooks/useTurno'
+import { useConvocatoria } from './hooks/useConvocatoria'
 import { partidoPasado } from './domain/matchday'
 import { RotationBanner } from './components/RotationBanner'
 import { PlayerForm } from './components/PlayerForm'
@@ -39,6 +40,11 @@ function App() {
   const loadProgress = useRatingsStore((s) => s.loadProgress)
   const loadRotation = useRotationStore((s) => s.load)
   const loadConvocatoria = useConvocatoriaStore((s) => s.load)
+  const apuntarse = useConvocatoriaStore((s) => s.apuntarse)
+  const borrarse = useConvocatoriaStore((s) => s.borrarse)
+  // Convocar invitados desde su pestaña (admin/superuser), sin pasar por Equipos: se
+  // les apunta 'in' en la convocatoria compartida y Equipos los siembra como convocados.
+  const { fecha: fechaConvocatoria, titularIds } = useConvocatoria()
   const initAuth = useAuthStore((s) => s.init)
   const authReady = useAuthStore((s) => s.ready)
   const isLoggedIn = useAuthStore((s) => s.isLoggedIn)
@@ -238,6 +244,19 @@ function App() {
                 isAdmin={isAdmin}
                 noun="invitados"
                 editingId={editing?.id ?? null}
+                convocadoIds={titularIds}
+                onConvocar={(id) =>
+                  apuntarse(id, 'in', fechaConvocatoria).catch((e) => {
+                    console.error(e)
+                    alert('No se pudo convocar.')
+                  })
+                }
+                onDesconvocar={(id) =>
+                  borrarse(id).catch((e) => {
+                    console.error(e)
+                    alert('No se pudo desconvocar.')
+                  })
+                }
               />
               <div ref={formRef}>
                 <PlayerForm
